@@ -8,26 +8,26 @@ import org.junit.jupiter.api.Test
 class MarsRoverTest {
 
     @Test
-    fun `En Rover kjenner â rulle pâ Mars`() {
+    fun `En Rover kjenner å rulle på Mars`() {
         MarsRover(at(10,10))
             .mottaKommandoer(Fremover, Fremover).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Nord)) }
             .mottaKommandoer(TaTilHøyre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Øst)) }
-            .mottaKommandoer(TaTilHøyre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), SØr)) }
+            .mottaKommandoer(TaTilHøyre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Sør)) }
             .mottaKommandoer(TaTilHøyre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Vest)) }
-            .mottaKommandoer(TaTilVenstre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), SØr)) }
+            .mottaKommandoer(TaTilVenstre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Sør)) }
             .mottaKommandoer(TaTilVenstre).also { assertThat(it).isEqualTo(MarsRover(at(10, 12), Øst)) }
             .mottaKommandoer(Bakover, Bakover).also { assertThat(it).isEqualTo(MarsRover(at(8, 12), Øst)) }
     }
 
     @Test
-    fun `En Rover kan wrap segselv om Planeten in alle retninger, bâde med Fremover og Bakover`() {
-        MarsRover(planet = Mânen)
+    fun `En Rover kan wrap segselv om Planeten in alle retninger, både med Fremover og Bakover`() {
+        MarsRover(planet = Månen)
             .mottaKommandoer(Fremover, Fremover, Fremover, Fremover)
-            .also { assertThat(it).isEqualTo(MarsRover(at(0,0), Nord, Mânen)) }
+            .also { assertThat(it).isEqualTo(MarsRover(at(0,0), Nord, Månen)) }
             .mottaKommandoer(TaTilVenstre, Fremover)
-            .also { assertThat(it).isEqualTo(MarsRover(at(3,0), Vest, Mânen)) }
+            .also { assertThat(it).isEqualTo(MarsRover(at(3,0), Vest, Månen)) }
             .mottaKommandoer(Bakover)
-            .also { assertThat(it).isEqualTo(MarsRover(at(0,0), Vest, Mânen)) }
+            .also { assertThat(it).isEqualTo(MarsRover(at(0,0), Vest, Månen)) }
     }
 
     @Test
@@ -49,7 +49,7 @@ abstract class Planet(
     fun normaliser(posisjon: Posisjon): Posisjon = posisjon % at(x= maxX, y=maxY)
 }
 
-data object Mânen: Planet(4,4)
+data object Månen: Planet(4,4)
 data object Mars: Planet(400,400)
 
 data class MarsRover(
@@ -84,26 +84,26 @@ enum class Kommando {
 enum class Retning {
     Nord,
     Øst,
-    SØr,
+    Sør,
     Vest,;
 
     fun medKlokka() = when (this) {
         Nord -> Øst
-        Øst -> SØr
-        SØr -> Vest
+        Øst -> Sør
+        Sør -> Vest
         Vest -> Nord
     }
     fun motKlokka() = when (this) {
         Nord -> Vest
-        Vest -> SØr
-        SØr -> Øst
+        Vest -> Sør
+        Sør -> Øst
         Øst -> Nord
     }
 
     val vector: Posisjon get() = when(this) {
         Nord -> Posisjon(0,1)
         Øst -> Posisjon(1,0)
-        SØr -> Posisjon(0,-1)
+        Sør -> Posisjon(0,-1)
         Vest -> Posisjon(-1,0)
     }
 
