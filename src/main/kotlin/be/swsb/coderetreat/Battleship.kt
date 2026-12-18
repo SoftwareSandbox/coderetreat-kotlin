@@ -47,11 +47,8 @@ fun gameOfBattleship(player1Name: String, player2Name: String) = BattleshipGameS
 internal class BattleshipGame(private val players: Map<Player, PlayerState>) {
     val winner: Pair<Player, String>?
         get() = players.firstNotNullOfOrNull { (player, state) ->
-            if (state.hasWon) {
-                player to state.name
-            } else {
-                null
-            }
+            if (state.hasWon) player to state.name
+            else null
         }
 
     fun <T> asPlayer(player: Player, action: ActionablePlayingField.() -> T): T {

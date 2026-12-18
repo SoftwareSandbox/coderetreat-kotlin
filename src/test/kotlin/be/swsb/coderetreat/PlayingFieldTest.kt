@@ -4,6 +4,7 @@ import be.swsb.coderetreat.Direction.*
 import be.swsb.coderetreat.FiringResult.*
 import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatExceptionOfType
 import org.junit.jupiter.api.Test
 
 class PlayingFieldTest {
@@ -31,12 +32,14 @@ class PlayingFieldTest {
                 .isEqualTo(Hit)
         }
 
-        val expectedMisses = (at(2, 0)..at(9, 0)) +
-                (at(3, 1)..at(9, 1)) +
-                (at(3, 2)..at(9, 2)) +
-                (at(4, 3)..at(9, 3)) +
-                (at(5, 4)..at(9, 4)) +
-                (6..9).flatMap { row -> at(0, row)..at(9, row) }
+        val expectedMisses = buildList {
+            addAll(at(2, 0)..at(9, 0))
+            addAll(at(3, 1)..at(9, 1))
+            addAll(at(3, 2)..at(9, 2))
+            addAll(at(4, 3)..at(9, 3))
+            addAll(at(5, 4)..at(9, 4))
+            (6..9).flatMapTo(this) { row -> at(0, row)..at(9, row) }
+        }
         expectedMisses.forEach { expectedMiss ->
             assertThat(playingFieldWithAllShips().fire(expectedMiss))
                 .describedAs("Expected hit at $expectedMiss")
@@ -64,7 +67,8 @@ class PlayingFieldTest {
     internal fun `can only put one of each of the ships on a playingfield`() {
         val playingField = startingPlayingField()
         playingField.place(PatrolBoat(at(0, 0), Horizontal))
-        Assertions.assertThatExceptionOfType(IllegalArgumentException::class.java)
+
+        assertThatExceptionOfType(IllegalArgumentException::class.java)
             .isThrownBy { playingField.place(PatrolBoat(at(0, 1), Horizontal)) }
             .withMessage("There can only be one of each class of ship on the playing field at the same time")
     }
@@ -73,7 +77,8 @@ class PlayingFieldTest {
     internal fun `ships should not overlap on a playingfield`() {
         val playingField = startingPlayingField()
         playingField.place(PatrolBoat(at(3, 3), Horizontal))
-        Assertions.assertThatExceptionOfType(IllegalArgumentException::class.java)
+
+        assertThatExceptionOfType(IllegalArgumentException::class.java)
             .isThrownBy { playingField.place(Carrier(at(4, 1), Vertical)) }
             .withMessage("Trying to place a Carrier at [(4,1), (4,2), (4,3), (4,4), (4,5)], but it would overlap with a PatrolBoat at [(3,3), (4,3)]")
     }

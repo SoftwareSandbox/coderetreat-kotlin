@@ -24,6 +24,7 @@ class BattleshipTest {
             place(Battleship(at(0, 3), Horizontal))
             place(Carrier(at(0, 4), Horizontal))
         }.startGame()
+
         game.asPlayer(Player1) {
             listOf(
                 at(0, 0), at(1, 0), // patrolboat
